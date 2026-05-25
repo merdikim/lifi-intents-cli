@@ -1,17 +1,33 @@
 {
   "dependencies": {
+    "@wonderland/interop-addresses": "^0.8.0",
+    "commander": "^14.0.3",
     "dotenv": "^17.4.2",
     "ethers": "^6.16.0"
   },
   "name": "lifi-intents-demo",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "description": "Small LI.FI intents CLI with a single intent command",
+  "main": "dist/index.js",
+  "bin": {
+    "lifi": "./dist/index.js"
   },
-  "keywords": [],
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build --silent && node dist/index.js",
+    "intent": "npm run build --silent && node dist/index.js intent",
+    "test": "npm run build && node dist/index.js --help && node dist/index.js intent --help"
+  },
+  "keywords": [
+    "lifi",
+    "intent",
+    "cli"
+  ],
   "author": "",
   "license": "ISC",
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "typescript": "^6.0.3"
+  }
 }
