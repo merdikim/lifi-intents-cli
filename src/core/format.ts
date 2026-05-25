@@ -1,4 +1,4 @@
-import type { IntentQuoteResponse } from '../intent/types.js';
+import type { IntentQuoteResponse } from '../types.js';
 
 export function formatJson(data: unknown): string {
   return JSON.stringify(data, null, 2);

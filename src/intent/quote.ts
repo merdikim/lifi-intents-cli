@@ -1,7 +1,7 @@
 import { DEFAULTS, EXIT_CODES } from '../core/constants.js';
 import { CliError } from '../core/errors.js';
 import { getInteropAddress } from '../core/interop-address.js';
-import type { IntentCommandOptions, IntentQuotePayload, IntentQuoteResponse } from './types.js';
+import type { IntentCommandOptions, IntentQuotePayload, IntentQuoteResponse } from '../types.js';
 
 export async function requestIntentQuote(
   payload: IntentQuotePayload,
@@ -23,7 +23,7 @@ export async function requestIntentQuote(
             {
               user: payload.user,
               asset: '0x0001000002210514833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
-              amount: '10000000',
+              amount: String(Number(payload.amount) * 10**6),
             },
           ],
           outputs: [
@@ -33,7 +33,7 @@ export async function requestIntentQuote(
               amount: null,
             },
           ],
-          swapType: 'exact-input',
+          swapType: 'exact-output',
         },
         supportedTypes: ['oif-escrow-v0'],
       }),

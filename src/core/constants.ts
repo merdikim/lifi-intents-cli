@@ -1,4 +1,4 @@
-import type { SwapType } from '../intent/types.js';
+import type { SwapType } from '../types.js';
 
 export const DEFAULTS: {
   apiUrl: string;
@@ -7,7 +7,7 @@ export const DEFAULTS: {
   swapType: SwapType;
 } = {
   testnetApiUrl: 'https://order-dev.li.fi',
-  apiUrl: 'https://order-dev.li.fi',
+  apiUrl: 'https://order.li.fi',
   rpcUrl: 'https://sepolia.base.org',
   swapType: 'exact-input',
 };

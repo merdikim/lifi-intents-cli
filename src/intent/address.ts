@@ -1,7 +1,7 @@
 import { ethers } from 'ethers';
 import { DEFAULTS, EXIT_CODES } from '../core/constants.js';
 import { CliError } from '../core/errors.js';
-import type { IntentCommandOptions } from './types.js';
+import type { IntentCommandOptions } from '../types.js';
 import { getInteropAddress } from '../core/interop-address.js';
 
 export async function resolveAddress(options: Pick<IntentCommandOptions, 'privateKey' | 'rpcUrl'>): Promise<string> {
