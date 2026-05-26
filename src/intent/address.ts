@@ -2,7 +2,6 @@ import { ethers } from 'ethers';
 import { DEFAULTS, EXIT_CODES } from '../core/constants.js';
 import { CliError } from '../core/errors.js';
 import type { IntentCommandOptions } from '../types.js';
-import { getInteropAddress } from '../core/interop-address.js';
 
 export async function resolveAddress(options: Pick<IntentCommandOptions, 'privateKey' | 'rpcUrl'>): Promise<string> {
   const privateKey = options.privateKey ?? process.env.PRIVATE_KEY;
@@ -18,8 +17,7 @@ export async function resolveAddress(options: Pick<IntentCommandOptions, 'privat
     const provider = new ethers.JsonRpcProvider(options.rpcUrl ?? DEFAULTS.rpcUrl);
     const signer = new ethers.Wallet(privateKey, provider);
     const address = await signer.getAddress();
-    const interopAddress = getInteropAddress(address)
-    return interopAddress
+    return address;
   } catch (error) {
     throw new CliError(
       'Could not derive an address from the private key',

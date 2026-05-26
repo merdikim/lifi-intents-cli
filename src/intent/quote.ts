@@ -1,4 +1,5 @@
-import { DEFAULTS, EXIT_CODES } from '../core/constants.js';
+import { ethers } from 'ethers';
+import { DEFAULTS, EXIT_CODES, INTENT_DEFAULTS } from '../core/constants.js';
 import { CliError } from '../core/errors.js';
 import { getInteropAddress } from '../core/interop-address.js';
 import type { IntentCommandOptions, IntentQuotePayload, IntentQuoteResponse } from '../types.js';
@@ -8,8 +9,9 @@ export async function requestIntentQuote(
   options: Pick<IntentCommandOptions, 'testnet'>,
 ): Promise<IntentQuoteResponse> {
   const apiUrl = options.testnet ? DEFAULTS.testnetApiUrl : DEFAULTS.apiUrl;
-  const inputAsset = getInteropAddress('')
-  const outputAsset = getInteropAddress('')
+  const inputAsset = getInteropAddress(INTENT_DEFAULTS.usdcBase, String(INTENT_DEFAULTS.originChainId));
+  const outputAsset = getInteropAddress(INTENT_DEFAULTS.usdcArbitrum, String(INTENT_DEFAULTS.destinationChainId));
+  const inputAmount = ethers.parseUnits(payload.amount, INTENT_DEFAULTS.usdcDecimals).toString();
 
   try {
     const response = await fetch(`${apiUrl}/quote/request`, {
@@ -22,18 +24,18 @@ export async function requestIntentQuote(
           inputs: [
             {
               user: payload.user,
-              asset: '0x0001000002210514833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
-              amount: String(Number(payload.amount) * 10**6),
+              asset: inputAsset,
+              amount: inputAmount,
             },
           ],
           outputs: [
             {
-              receiver: payload.user,
-              asset: '0x0001000002A4B114af88d065e77c8cC2239327C5EDb3A432268e5831',
+              receiver: payload.receiver,
+              asset: outputAsset,
               amount: null,
             },
           ],
-          swapType: 'exact-output',
+          swapType: payload.swapType,
         },
         supportedTypes: ['oif-escrow-v0'],
       }),

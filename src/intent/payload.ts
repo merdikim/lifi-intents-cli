@@ -1,5 +1,6 @@
-import { EXIT_CODES } from '../core/constants.js';
+import { EXIT_CODES, INTENT_DEFAULTS } from '../core/constants.js';
 import { CliError } from '../core/errors.js';
+import { getInteropAddress } from '../core/interop-address.js';
 import type { IntentCommandOptions, IntentQuotePayload } from '../types.js';
 
 function requireOption(value: string | undefined, label: string): string {
@@ -23,11 +24,11 @@ function requirePositiveNumber(value: string | undefined, label: string): string
 
 export function createIntentPayload(address: string, options: IntentCommandOptions): IntentQuotePayload {
   return {
-    user: address,
+    user: getInteropAddress(address, String(INTENT_DEFAULTS.originChainId)),
     chain: requireOption(options.chain, '--chain'),
     token: requireOption(options.token, '--token'),
     amount: requirePositiveNumber(options.amount, '--amount'),
-    receiver: options.receiver ?? address,
+    receiver: getInteropAddress(options.receiver ?? address, String(INTENT_DEFAULTS.destinationChainId)),
     swapType: options.swapType
   };
 }

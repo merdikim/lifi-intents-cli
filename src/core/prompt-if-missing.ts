@@ -1,6 +1,6 @@
 import { EXIT_CODES } from "./constants.js";
 import { CliError } from "./errors.js";
-import { input, select } from "@inquirer/prompts";
+import { confirm, input, select } from "@inquirer/prompts";
 
 interface SelectChoice {
   name: string;
@@ -34,4 +34,12 @@ export async function selectIfMissing(
     );
   }
   return select({ message: `${label}:`, choices });
+}
+
+export async function confirmAction(message: string): Promise<boolean> {
+  if (process.env["LIFI_NO_INPUT"] === "1") {
+    return false;
+  }
+
+  return confirm({ message, default: false });
 }

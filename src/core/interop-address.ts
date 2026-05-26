@@ -1,11 +1,11 @@
 import { encodeAddress } from "@wonderland/interop-addresses";
 
-export const getInteropAddress = (address:string) => {
+export const getInteropAddress = (address: string, chainReference: string) => {
     return encodeAddress(
         {
             version: 1,
             chainType: "eip155",
-            chainReference: "11155111", // Sepolia
+            chainReference,
             address: address,
         },
         { format: "hex" },
