@@ -26,6 +26,13 @@ export async function selectIfMissing(
   choices: SelectChoice[],
 ): Promise<string> {
   if (value) return value;
+  if (choices.length === 0) {
+    throw new CliError(
+      `No choices available for ${label}`,
+      EXIT_CODES.apiError,
+      'Try again later or pass a value manually.',
+    );
+  }
   if (process.env["LIFI_NO_INPUT"] === "1") {
     throw new CliError(
       `Missing required option: ${label}`,

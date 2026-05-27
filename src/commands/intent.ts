@@ -47,7 +47,11 @@ async function fetchChainsWithLoader(options: IntentCommandOptions): Promise<Sup
 }
 
 async function promptForMissingOptions(options: IntentCommandOptions): Promise<IntentCommandOptions> {
-  const chains = options.chain ? [] : await fetchChainsWithLoader(options);
+  const chains = options.chain
+    ? []
+    : (await fetchChainsWithLoader(options))
+        .filter((chain) => chain.isActive !== false)
+        .sort((left, right) => left.name.localeCompare(right.name));
 
   return {
     ...options,
@@ -55,9 +59,9 @@ async function promptForMissingOptions(options: IntentCommandOptions): Promise<I
       options.chain,
       '--chain',
       chains.map((chain) => ({
-        name: `${chain.name}`,
+        name: `${chain.name} (${chain.chainId})`,
         value: chain.chainId,
-        //description: chain.chainType,
+        description: chain.chainType,
       })),
     ),
     token: await promptIfMissing(options.token, '--token'),

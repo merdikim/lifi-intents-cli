@@ -7,6 +7,7 @@ export interface SupportedChain {
   chainId: string;
   name: string;
   chainType: string;
+  isActive?: boolean;
 }
 
 export async function getChains(options: Pick<IntentCommandOptions, 'testnet'>): Promise<SupportedChain[]> {
